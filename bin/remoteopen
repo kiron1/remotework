@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -eu
+socket=${XDG_RUNTIME_DIR:-${HOME}}/remotework.sock
+
+if [ $# -ne 1 ] ; then
+    echo "usage: $0 URL" >&2
+    exit 1
+fi
+
+exec curl --unix-socket "${socket}" -XPOST -d "$1" http://remotework/open

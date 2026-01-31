@@ -1,0 +1,6 @@
+#!/bin/sh
+
+set -eu
+socket=${XDG_RUNTIME_DIR:-${HOME}}/remotework.sock
+
+exec curl --unix-socket "${socket}" -XGET http://remotework/clipboard
